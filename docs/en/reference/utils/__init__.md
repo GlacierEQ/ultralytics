@@ -1,4 +1,5 @@
 ---
+title: utils.__init__ API Reference
 description: Explore the comprehensive reference for ultralytics.utils in the Ultralytics library. Enhance your ML workflow with these utility functions.
 keywords: Ultralytics, utils, TQDM, Python, ML, Machine Learning utilities, YOLO, threading, logging, yaml, settings
 ---
@@ -47,6 +48,10 @@ keywords: Ultralytics, utils, TQDM, Python, ML, Machine Learning utilities, YOLO
 
 <br><br><hr><br>
 
+## ::: ultralytics.utils.__init__.env_bool
+
+<br><br><hr><br>
+
 ## ::: ultralytics.utils.__init__.plt_settings
 
 <br><br><hr><br>
@@ -60,6 +65,10 @@ keywords: Ultralytics, utils, TQDM, Python, ML, Machine Learning utilities, YOLO
 <br><br><hr><br>
 
 ## ::: ultralytics.utils.__init__.read_device_model
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.__init__.cpu_threads
 
 <br><br><hr><br>
 

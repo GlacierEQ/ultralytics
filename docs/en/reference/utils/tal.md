@@ -1,4 +1,5 @@
 ---
+title: utils.tal API Reference
 description: Explore the TaskAlignedAssigner in Ultralytics YOLO. Learn about the TaskAlignedMetric and its applications in object detection.
 keywords: Ultralytics, YOLO, TaskAlignedAssigner, object detection, machine learning, AI, Tal.py, PyTorch
 ---
@@ -12,6 +13,14 @@ keywords: Ultralytics, YOLO, TaskAlignedAssigner, object detection, machine lear
 <br>
 
 ## ::: ultralytics.utils.tal.TaskAlignedAssigner
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.tal.PoseTaskAlignedAssigner
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.tal.SegTaskAlignedAssigner
 
 <br><br><hr><br>
 

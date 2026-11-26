@@ -1,33 +1,39 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-"""Pre-download shared test assets to avoid race conditions under pytest-xdist.
+"""Pre-download every asset CI tests and benchmarks use.
 
-Run this script once before `pytest -n auto` to ensure all model weights,
-datasets, and solution assets are already cached locally. Each xdist worker
-can then reuse existing files instead of competing to download the same remote resources.
+CI's Assets job runs this once per manifest change and saves the result as one cross-OS cache that every other job
+restores, so no job downloads from GitHub Releases at run time. Locally, run it once before `pytest -n auto` so xdist
+workers reuse existing files instead of racing to download them.
 """
 
 import shutil
 import sys
 from pathlib import Path
 
+import torch
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tests import MODEL, SOLUTION_ASSETS
 from ultralytics.cfg import TASK2CALIBRATIONDATA, TASK2DATA, TASK2MODEL
 from ultralytics.data.utils import check_cls_dataset, check_det_dataset
-from ultralytics.utils import ASSETS_URL, LOGGER, WEIGHTS_DIR
+from ultralytics.utils import ARM64, ASSETS_URL, DATASETS_DIR, IS_RASPBERRYPI, LINUX, LOGGER, WEIGHTS_DIR, checks
 from ultralytics.utils.downloads import attempt_download_asset, safe_download
 
 WEIGHTS = [
     *TASK2MODEL.values(),
+    "yolo11n.pt",
     "yolo11n-grayscale.pt",
     "rtdetr-l.pt",
     "FastSAM-s.pt",
     "mobile_sam.pt",
-    "sam2.1_b.pt",
-    "yolov8s-world.pt",
-    "yolov8s-worldv2.pt",
-    "yoloe-11s-seg.pt",
-    "yoloe-11s-seg-pf.pt",
+    "mobileclip2_b.ts",
+    "clip_b32_datacomp.ts",
+    "yoloe-26n-seg.pt",
+    "yoloe-26n-seg-pf.pt",
+    "yolo26s.pt",
+    "yolo26s-seg.pt",
+    "yolo26s-pose.pt",
+    "yolo26s-obb.pt",
 ]
 
 DATASETS = [
@@ -40,13 +46,13 @@ DATASETS = [
 
 
 def cache_weights() -> None:
-    """Download all model weights used by tests."""
+    """Download all model weights, copying task weights to the 'path with spaces' folder tests and benchmarks load."""
     LOGGER.info("[cache] Downloading model weights ...")
     for w in WEIGHTS:
         attempt_download_asset(WEIGHTS_DIR / w)
-    if not MODEL.exists():
-        MODEL.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(WEIGHTS_DIR / "yolo26n.pt", MODEL)
+    MODEL.parent.mkdir(parents=True, exist_ok=True)
+    for w in TASK2MODEL.values():
+        shutil.copy2(WEIGHTS_DIR / w, MODEL.parent / w)
     LOGGER.info("[cache] Weights done.")
 
 
@@ -58,6 +64,8 @@ def cache_datasets() -> None:
             check_cls_dataset(ds)
         else:
             check_det_dataset(ds, autodownload=True)
+    for name in "instances_val2017.json", "person_keypoints_val2017.json":
+        safe_download(f"{ASSETS_URL}/{name}", dir=DATASETS_DIR / "annotations")
     LOGGER.info("[cache] Datasets done.")
 
 
@@ -73,11 +81,25 @@ def cache_solution_assets() -> None:
     LOGGER.info("[cache] Solution assets done.")
 
 
+def cache_clip_model() -> None:
+    """Download the CLIP text encoder before xdist workers can race on the shared cache file."""
+    if IS_RASPBERRYPI or (checks.IS_PYTHON_3_8 and LINUX and ARM64):
+        return
+
+    LOGGER.info("[cache] Downloading CLIP text encoder ...")
+    from ultralytics.nn.text_model import CLIP
+
+    model = CLIP("ViT-B/32", device=torch.device("cpu"))
+    del model
+    LOGGER.info("[cache] CLIP text encoder done.")
+
+
 def main() -> None:
     """Main function to orchestrate caching of all test assets."""
     cache_weights()
     cache_datasets()
     cache_solution_assets()
+    cache_clip_model()
     LOGGER.info("[cache] All test assets are ready.")
 
 

@@ -1,4 +1,5 @@
 ---
+title: utils.ops API Reference
 description: Explore detailed documentation on utility operations in Ultralytics including non-max suppression, bounding box transformations, and more.
 keywords: Ultralytics, utility operations, non-max suppression, bounding box transformations, YOLOv8, machine learning
 ---
@@ -12,6 +13,10 @@ keywords: Ultralytics, utility operations, non-max suppression, bounding box tra
 <br>
 
 ## ::: ultralytics.utils.ops.Profile
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.ops.merge_tiles
 
 <br><br><hr><br>
 
@@ -87,11 +92,19 @@ keywords: Ultralytics, utility operations, non-max suppression, bounding box tra
 
 <br><br><hr><br>
 
+## ::: ultralytics.utils.ops.letterbox_span
+
+<br><br><hr><br>
+
 ## ::: ultralytics.utils.ops.process_mask
 
 <br><br><hr><br>
 
 ## ::: ultralytics.utils.ops.process_mask_native
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.ops.process_mask_local
 
 <br><br><hr><br>
 
@@ -120,5 +133,13 @@ keywords: Ultralytics, utility operations, non-max suppression, bounding box tra
 <br><br><hr><br>
 
 ## ::: ultralytics.utils.ops.empty_like
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.ops.linear_sum_assignment
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.ops._linear_sum_assignment_numpy
 
 <br><br>

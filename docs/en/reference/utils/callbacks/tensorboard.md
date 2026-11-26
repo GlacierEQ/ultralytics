@@ -1,4 +1,5 @@
 ---
+title: utils.callbacks.tensorboard API Reference
 description: Learn how to integrate and use TensorBoard with Ultralytics for effective model training visualization.
 keywords: Ultralytics, TensorBoard, callbacks, machine learning, training visualization, logging
 ---
@@ -32,5 +33,9 @@ keywords: Ultralytics, TensorBoard, callbacks, machine learning, training visual
 <br><br><hr><br>
 
 ## ::: ultralytics.utils.callbacks.tensorboard.on_fit_epoch_end
+
+<br><br><hr><br>
+
+## ::: ultralytics.utils.callbacks.tensorboard.teardown
 
 <br><br>

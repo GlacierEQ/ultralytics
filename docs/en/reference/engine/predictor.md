@@ -1,4 +1,5 @@
 ---
+title: engine.predictor API Reference
 description: Discover how to use the Base Predictor class in the Ultralytics YOLO engine for efficient image and video inference.
 keywords: Ultralytics, YOLO, Base Predictor, image inference, video inference, machine learning, Python
 ---
@@ -12,5 +13,9 @@ keywords: Ultralytics, YOLO, Base Predictor, image inference, video inference, m
 <br>
 
 ## ::: ultralytics.engine.predictor.BasePredictor
+
+<br><br><hr><br>
+
+## ::: ultralytics.engine.predictor._prefetch
 
 <br><br>

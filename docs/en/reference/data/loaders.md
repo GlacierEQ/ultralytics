@@ -1,4 +1,5 @@
 ---
+title: data.loaders API Reference
 description: Explore detailed documentation on Ultralytics data loaders including SourceTypes, LoadStreams, and more. Enhance your ML workflows with our comprehensive guides.
 keywords: Ultralytics, data loaders, SourceTypes, LoadStreams, LoadScreenshots, LoadImagesAndVideos, LoadPilAndNumpy, LoadTensor, ML workflows
 ---
@@ -32,6 +33,10 @@ keywords: Ultralytics, data loaders, SourceTypes, LoadStreams, LoadScreenshots, 
 <br><br><hr><br>
 
 ## ::: ultralytics.data.loaders.LoadTensor
+
+<br><br><hr><br>
+
+## ::: ultralytics.data.loaders.tile_batches
 
 <br><br><hr><br>
 
